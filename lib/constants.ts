@@ -1,4 +1,5 @@
 import type { NavItem, SocialLink } from "@/types";
+import { notesConfigured } from "@/lib/notes-config";
 
 export const siteConfig = {
   name: "Fathul Muiin",
@@ -19,6 +20,8 @@ export const navItems: NavItem[] = [
   { label: "Yapping", href: "/yapping" },
   { label: "About", href: "/about" },
   { label: "Invoice", href: "/invoice" },
+  // Only shown once Supabase is configured (see README)
+  ...(notesConfigured ? [{ label: "Notes", href: "/notes" }] : []),
 ];
 
 export const socialLinks: SocialLink[] = [

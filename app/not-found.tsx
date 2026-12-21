@@ -14,8 +14,8 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="px-4 py-2 rounded-lg text-sm font-medium no-underline hover:no-underline hover:opacity-80 transition-opacity"
-        style={{ backgroundColor: "var(--color-primary)", color: "#ffffff" }}
+        className="px-4 py-2 rounded-lg text-sm font-bold no-underline hover:no-underline hover:opacity-80 transition-opacity"
+        style={{ backgroundColor: "var(--color-cta)", color: "var(--brand-ink)" }}
       >
         Return Home
       </Link>
