@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "./globals.css";
 import { siteConfig } from "@/lib/constants";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -58,12 +52,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -76,7 +66,7 @@ export default function RootLayout({
         <Navbar />
         <main
           id="main-content"
-          className="mx-auto max-w-[768px] px-6 pt-20 pb-8"
+          className="mx-auto max-w-[820px] px-6 pt-28 pb-8 has-[.home]:max-w-none has-[.home]:p-0 has-[.home]:pt-[72px]"
         >
           {children}
         </main>

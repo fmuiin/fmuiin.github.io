@@ -1,455 +1,487 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import "./home.css";
+import { CopyEmail } from "@/components/home/CopyEmail";
+import { HomeMotion } from "@/components/home/HomeMotion";
+import { MoreProjects } from "@/components/home/MoreProjects";
+import { ProductArt } from "@/components/home/ProductArt";
+import {
+  articles,
+  jobs,
+  moreProjects,
+  products,
+  stats,
+  talks,
+  teams,
+  tools,
+} from "@/content/data/home";
+import { siteConfig } from "@/lib/constants";
+
+const delay = (d: string) => ({ "--d": d }) as CSSProperties;
+
+const socials = [
+  { name: "LinkedIn", handle: "fmuiin14", url: siteConfig.linkedin },
+  { name: "GitHub", handle: "fmuiin", url: siteConfig.github },
+  {
+    name: "Instagram",
+    handle: "@techwithfathul",
+    url: "https://www.instagram.com/techwithfathul/",
+  },
+  {
+    name: "Threads",
+    handle: "@techwithfathul",
+    url: "https://www.threads.com/@techwithfathul",
+  },
+];
+
+function Halo({
+  size,
+  at,
+  color,
+  wait = "0s",
+}: {
+  size: number;
+  at: CSSProperties;
+  color: string;
+  wait?: string;
+}) {
+  return (
+    <i
+      className="halo"
+      style={{
+        width: size,
+        height: size,
+        ...at,
+        animationDelay: wait,
+        background: `radial-gradient(closest-side, ${color}, transparent)`,
+      }}
+    />
+  );
+}
+
+function Strip({ items }: { items: string[] }) {
+  // The second copy makes the loop seamless
+  return (
+    <div>
+      {[false, true].map((copy) => (
+        <ul key={String(copy)} aria-hidden={copy || undefined}>
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
+function Barcode() {
+  const bars: { x: number; w: number }[] = [];
+  let x = 0;
+  for (const char of "FATHULMUIINFULLSTACKJAKARTA") {
+    const n = char.charCodeAt(0);
+    for (const w of [1 + (n % 4), 1 + (n % 3)]) {
+      bars.push({ x, w });
+      x += w + 2 + (n % 2);
+    }
+  }
+  return (
+    <svg viewBox={`0 0 ${x} 40`} preserveAspectRatio="none" aria-hidden="true">
+      {bars.map((b) => (
+        <rect key={b.x} x={b.x} width={b.w} height="40" fill="#12201f" />
+      ))}
+    </svg>
+  );
+}
 
 export default function Home() {
-  return (
-    <>
-      {/* Greeting box */}
-      <div
-        className="rounded-lg p-4 mb-8 text-center"
-        style={{ backgroundColor: "var(--color-surface)" }}
-      >
-        Hello, I&apos;m a full-stack software engineer based in Jakarta,
-        Indonesia!
-      </div>
+  const figures = [
+    ...stats,
+    {
+      value: String(products.length + moreProjects.length),
+      label: "projects shown on this page",
+    },
+  ];
 
-      {/* Name + photo */}
-      <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-6">
-        <div className="flex-1">
-          <h1
-            className="text-3xl font-bold mb-1"
-            style={{ color: "var(--color-heading)" }}
-          >
-            Fathul Muiin
-          </h1>
-          <p style={{ color: "var(--color-text-muted)" }}>
-            Digital Craftsman ( Developer / Engineer / Builder )
+  return (
+    <div className="home">
+      <section className="hw" id="home">
+        <div className="stage">
+          <Halo size={460} at={{ right: -90, top: -120 }} color="#ffc72c80" />
+          <Halo
+            size={480}
+            at={{ left: -160, bottom: -220 }}
+            color="#25c3b199"
+            wait="-6s"
+          />
+          <div className="in hero">
+            <div>
+              <p className="hi">Hi, I’m Fathul</p>
+              <h1>I build the software that gets people through the door</h1>
+              <p>
+                Full-stack software engineer in Jakarta. I build event
+                ticketing, attendee apps and business platforms with Laravel,
+                Node.js, React and Vue, and I teach other developers how to do
+                the same.
+              </p>
+              <div className="acts">
+                <a className="btn" href="#work">
+                  See my work
+                </a>
+                <a className="btn g" href="#contact">
+                  Get in touch
+                </a>
+              </div>
+            </div>
+            <div className="art" id="badge">
+              <div className="sw">
+                <div className="tilt">
+                  <svg className="lan" viewBox="0 0 180 158" aria-hidden="true">
+                    <path d="M0 0 80 134h20L34 0Z" fill="#e0a800" />
+                    <path d="M180 0 100 134H80L146 0Z" fill="#ffc72c" />
+                    <rect
+                      x="77"
+                      y="128"
+                      width="26"
+                      height="16"
+                      rx="4"
+                      fill="#dfe8e6"
+                    />
+                    <path
+                      d="M84 144v8a6 6 0 0 0 12 0v-8"
+                      fill="none"
+                      stroke="#9fb0ad"
+                      strokeWidth="4"
+                    />
+                  </svg>
+                  <div className="pass">
+                    <div className="hd">All access: front end to back end</div>
+                    <Image
+                      src="/images/fathul.png"
+                      alt="Illustrated portrait of Fathul Muiin, smiling, with round glasses and a plaid shirt"
+                      width={460}
+                      height={460}
+                      priority
+                    />
+                    <div className="nm">
+                      <strong>Fathul Muiin</strong>
+                      Senior Software Engineer, W.Media
+                    </div>
+                    <div className="st">
+                      <Barcode />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="fl" style={{ left: -4, top: "55%" }}>
+                <b>3x faster</b>registration flow
+              </div>
+              <div
+                className="fl"
+                style={{ right: -6, top: "37%", animationDelay: "-2.4s" }}
+              >
+                <b>AWS</b>certified, 2026
+              </div>
+              <div
+                className="fl"
+                style={{ right: -2, bottom: 4, animationDelay: "-4.8s" }}
+              >
+                <b>500+</b>attendees per event
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="intro">
+        <div className="in">
+          <dl className="nums rv">
+            {figures.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd data-count>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="rv strips">
+            <h2 className="lead">
+              Teams and programmes I’ve worked with, and the tools I use
+            </h2>
+            <div className="mq">
+              <Strip items={teams} />
+              <Strip items={tools} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="work">
+        <div className="in">
+          <h2 className="rv">Products I’ve built and shipped</h2>
+          <div className="bento">
+            {products.map((p, i) => (
+              <article
+                key={p.id}
+                className="pc rv"
+                style={delay(`${(i % 3) * 90}ms`)}
+              >
+                <ProductArt id={p.id} />
+                <div className="tx">
+                  <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+                  <p>{p.text}</p>
+                  <span className="k">{p.highlight}</span>
+                  <p className="m tg">{p.stack}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="m tg">
+            The pictures are simplified illustrations, not screenshots.
+          </p>
+          <h3 className="rv more">More projects</h3>
+          <MoreProjects />
+          <p>
+            Six of these have a longer write-up on the{" "}
+            <Link href="/works">Works page</Link>.
           </p>
         </div>
-        <div className="w-24 h-24 rounded-full overflow-hidden shrink-0 border-2 border-[var(--color-border)]">
-          <Image
-            src="/images/fathul.png"
-            alt="Fathul Muiin"
-            width={96}
-            height={96}
-            className="w-full h-full object-cover"
-            priority
+      </section>
+
+      <section className="band" id="career">
+        <div className="in">
+          <h2 className="rv">From landing pages to platforms</h2>
+          <div id="jobs">
+            {jobs.map((j) => (
+              <article key={j.period} className="job rv">
+                <div className="w">{j.period}</div>
+                <h3>{j.role}</h3>
+                <p className="co m">{j.company}</p>
+                <ul>
+                  {j.points.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className="g3">
+            <div className="bx rv">
+              <h3>Education</h3>
+              <p className="m">
+                Bachelor of Informatics Engineering, Institute of Technology
+                Nurul Fikri, 2014–2018. GPA 3.58.
+              </p>
+            </div>
+            <div className="bx rv" style={delay("90ms")}>
+              <h3>Bootcamp</h3>
+              <p className="m">
+                Web Development, Glints x Binar Academy, November 2018 to
+                January 2019.
+              </p>
+            </div>
+            <div className="bx rv" style={delay("180ms")}>
+              <h3>Certifications</h3>
+              <p>
+                <a href="https://www.credly.com/badges/4a070cec-0302-4025-ad9b-9213d74f45c1/linked_in_profile">
+                  AWS Certified Cloud Practitioner
+                </a>
+              </p>
+              <p>
+                <a href="https://www.credly.com/badges/17a7de10-cccb-4b16-846d-58d759e0197d">
+                  Gemini Enterprise Application
+                </a>
+                , Google Cloud skill badge
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="services">
+        <div className="in">
+          <h2 className="rv">What I can help you with</h2>
+          <div className="sv">
+            <div className="bx rv">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  d="M4 12h40v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8z"
+                  fill="#ffc72c"
+                />
+                <path
+                  d="M30 14v20"
+                  stroke="#083c42"
+                  strokeWidth="2.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M11 21h12M11 27h8"
+                  stroke="#083c42"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <h3>Event and registration systems</h3>
+              <p className="m">
+                Multi-tier tickets, dynamic pricing, Stripe payments, attendee
+                apps and sponsor features.
+              </p>
+            </div>
+            <div className="bx rv" style={delay("90ms")}>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="7"
+                  width="42"
+                  height="34"
+                  rx="7"
+                  fill="#0f6f6c"
+                />
+                <path d="M3 17h42" stroke="#fff" strokeWidth="2.5" />
+                <rect
+                  x="9"
+                  y="22"
+                  width="12"
+                  height="13"
+                  rx="3"
+                  fill="#ffc72c"
+                />
+                <path
+                  d="M26 25h13M26 32h9"
+                  stroke="#fff"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <h3>Web apps and internal tools</h3>
+              <p className="m">
+                From requirements to production with Laravel or Node.js, and
+                React or Vue.
+              </p>
+            </div>
+            <div className="bx rv" style={delay("180ms")}>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  d="M6 16h10a6 6 0 1 1 12 0h10v10a6 6 0 1 1 0 12v5H6z"
+                  fill="#ffc72c"
+                />
+                <path
+                  d="M14 30h14"
+                  stroke="#083c42"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <h3>WordPress beyond the plugin store</h3>
+              <p className="m">
+                Custom plugins and themes for needs that ready-made plugins
+                don’t cover, plus performance work.
+              </p>
+            </div>
+            <div className="bx rv" style={delay("270ms")}>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  d="M14 38a10 10 0 0 1-1-20 13 13 0 0 1 25 3 9 9 0 0 1-2 17z"
+                  fill="#0f6f6c"
+                />
+                <path
+                  d="M25 34V23m-5 5 5-5 5 5"
+                  fill="none"
+                  stroke="#ffc72c"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <h3>Delivery and cloud foundations</h3>
+              <p className="m">
+                Automated tests, CI/CD with GitHub Actions, Docker, Redis
+                caching and AWS setup.
+              </p>
+            </div>{" "}
+          </div>
+        </div>
+      </section>
+
+      <section className="hw" id="teaching">
+        <div className="stage">
+          <Halo size={420} at={{ left: -120, top: -120 }} color="#ffc72c66" />
+          <div className="in tc">
+            <div className="rv">
+              <h2>I teach what I use at work</h2>
+              <p>
+                I mentor students, career changers and teachers through
+                Indonesia’s developer programmes, and speak about Laravel,
+                databases and working as an engineer.
+              </p>
+            </div>
+            <ul id="talks">
+              {talks.map((t, i) => (
+                <li
+                  key={t.title}
+                  className="rv"
+                  style={delay(`${(i % 2) * 90}ms`)}
+                >
+                  <strong>{t.title}</strong>
+                  {t.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="writing">
+        <div className="in">
+          <h2 className="rv">Writing about engineering and AI</h2>
+          <ul className="wr">
+            {articles.map((a, i) => (
+              <li
+                key={a.title}
+                className="bx rv"
+                style={delay(`${(i % 2) * 90}ms`)}
+              >
+                <h3>{a.title}</h3>
+                <p className="m">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="https://www.linkedin.com/in/fmuiin14/recent-activity/articles/">
+              Read the articles on LinkedIn
+            </a>{" "}
+            or see <Link href="/posts">posts on this site</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="hw" id="contact">
+        <div className="stage">
+          <Halo
+            size={480}
+            at={{ right: -140, bottom: -200 }}
+            color="#ffc72c66"
           />
-        </div>
-      </div>
-
-      {/* Work section */}
-      <section className="mb-8">
-        <h2 className="section-title">Work</h2>
-        <p className="indent" style={{ color: "var(--color-text)" }}>
-          Fathul is a Full-Stack Software Engineer with 5+ years of experience
-          building web applications, business systems, and scalable digital
-          products. He has strong expertise in PHP, Laravel, JavaScript, Node.js,
-          Vue.js, and React, with hands-on experience delivering event ticketing
-          platforms, high-traffic media systems, and client-focused web
-          solutions. AWS Certified Cloud Practitioner, currently expanding into
-          cloud-based architecture and modern application development.
-        </p>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <Link
-            href="/works"
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium no-underline hover:no-underline transition-opacity hover:opacity-80"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "#ffffff",
-            }}
-          >
-            My portfolio <ChevronRight size={16} />
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium no-underline hover:no-underline transition-opacity hover:opacity-80"
-            style={{
-              backgroundColor: "var(--color-surface)",
-              color: "var(--color-text)",
-            }}
-          >
-            More about me <ChevronRight size={16} />
-          </Link>
-        </div>
-      </section>
-
-      {/* Experience section */}
-      <section className="mb-8">
-        <h2 className="section-title">Experience</h2>
-        <div className="space-y-6">
-          {/* W.Media Global */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Senior Software Engineer
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Mar 2023 - Present
-              </span>
+          <div className="in ct">
+            <div className="rv">
+              <h2>Have a system to build, or a class to teach?</h2>
+              <a className="mail" href={`mailto:${siteConfig.email}`}>
+                {siteConfig.email}
+              </a>
+              <CopyEmail email={siteConfig.email} />
             </div>
-            <p
-              className="text-sm mb-2"
-              style={{ color: "var(--color-accent)" }}
-            >
-              W.Media Global &middot; Singapore &middot; Remote
-            </p>
-            <p className="text-sm mb-2" style={{ color: "var(--color-text)" }}>
-              Led development of 3 core products (ticketing platform, PWA event
-              app, custom WordPress plugins) serving 1,000+ registrations per
-              event cycle across 5+ event types in the APAC region. Reduced
-              overall engineering release cycle by 80% through CI/CD automation.
-            </p>
-            <ul
-              className="text-sm list-disc pl-5 space-y-1.5"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              <li>
-                Architected tickets.w.media — a Laravel 10 ticketing platform
-                replacing the legacy WordPress-based system. Delivered 3x faster
-                registration flow with multi-tier ticketing, dynamic pricing,
-                and Stripe integration for 100% automated payment processing
-              </li>
-              <li>
-                Built apps.w.media — a React.js PWA serving 500+ attendees per
-                event with login, booking, rating, agenda, chat, and sponsor
-                features. Improved attendee experience by ~20% compared to
-                non-app events. Capacitor-ready for native iOS &amp; Android
-                deployment
-              </li>
-              <li>
-                Set up CI/CD with GitHub Actions — automated testing, linting,
-                and deployment pipelines reducing release cycles from hours to
-                minutes. Also developed custom WordPress plugins from scratch
-                for features unavailable in the ecosystem (e.g. lock popup gate
-                for gated content, custom event widgets)
-              </li>
-            </ul>
-          </div>
-
-          {/* MNC Portal Indonesia */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Full-Stack Web Developer
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Sep 2021 - Feb 2023
-              </span>
-            </div>
-            <p
-              className="text-sm mb-2"
-              style={{ color: "var(--color-accent)" }}
-            >
-              MNC Portal Indonesia &middot; Jakarta &middot; On-site
-            </p>
-            <p className="text-sm mb-2" style={{ color: "var(--color-text)" }}>
-              Maintained 2 major news platforms (Okezone &amp; SINDOnews)
-              including all sub-channels (bola.okezone.com, news.okezone.com,
-              tekno.sindonews.com, etc.) serving tens of millions of monthly
-              readers across 10+ sub-portals.
-            </p>
-            <ul
-              className="text-sm list-disc pl-5 space-y-1.5"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              <li>
-                Built hi-lite.sindonews.com from scratch — a scroll-based
-                lightweight mobile news portal optimized for smartphone users,
-                reducing page weight by ~60% compared to the main site for
-                faster load on mobile networks
-              </li>
-              <li>
-                Coordinated with the ads team on placement strategy and
-                scheduling across all portals, directly supporting media revenue
-                and company ad earnings
-              </li>
-              <li>
-                Implemented AI/ML-powered personalization on Hi-Lite, delivering
-                interest-based article recommendations that improved user
-                retention by ~15% through tailored content feeds
-              </li>
-            </ul>
-          </div>
-
-          {/* Rynest Technology */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Web Developer
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Oct 2020 - Aug 2021
-              </span>
-            </div>
-            <p
-              className="text-sm mb-2"
-              style={{ color: "var(--color-accent)" }}
-            >
-              Rynest Technology Indomedia &middot; Depok &middot; On-site
-            </p>
-            <p className="text-sm mb-2" style={{ color: "var(--color-text)" }}>
-              Shipped 4 client projects across 3 sectors (education,
-              professional certification, healthcare) with 100% on-time
-              delivery, serving thousands of end-users.
-            </p>
-            <ul
-              className="text-sm list-disc pl-5 space-y-1.5"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              <li>
-                Built qonstanta.net — an online tutoring platform (LMS) with
-                live classes, video conferencing, and 1M+ practice questions.
-                Supported 500+ active students and contributed to university
-                admissions at top institutions (UI, ITB, UNPAD)
-              </li>
-              <li>
-                Developed LSP Perasuransian Syariah — a professional
-                certification platform for sharia insurance agents as mandated
-                by OJK, digitalizing registration and exam workflows. Reduced
-                manual processing time by ~70% for 100+ candidates per batch
-              </li>
-              <li>
-                Built Kitamedicare — a healthcare web platform with appointment
-                booking and admin workflows, streamlining patient-provider
-                scheduling. Handled 200+ monthly bookings and reduced clinic
-                admin workload by ~50%
-              </li>
-            </ul>
-          </div>
-
-          {/* Merry Riana Group */}
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Web Developer
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Jul 2019 - Sep 2020
-              </span>
-            </div>
-            <p
-              className="text-sm mb-2"
-              style={{ color: "var(--color-accent)" }}
-            >
-              Merry Riana Group &middot; Jakarta &middot; On-site
-            </p>
-            <p className="text-sm mb-2" style={{ color: "var(--color-text)" }}>
-              Supported the digital ecosystem of Merry Riana — a brand reaching
-              millions of followers across 6+ web platforms. Built 20+
-              conversion-focused landing pages generating thousands of leads for
-              seminars, e-commerce, and digital learning programs.
-            </p>
-            <ul
-              className="text-sm list-disc pl-5 space-y-1.5"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              <li>
-                Developed high-converting landing pages with AJAX-based lead
-                capture for marketing campaigns — supporting lead generation
-                that contributed to 40,000+ students enrolled across the
-                ecosystem
-              </li>
-              <li>
-                Maintained and enhanced merryriana.com (personal brand),
-                merryrianalearningcentre.com (multi-branch learning centres),
-                merryrianaevents.com (LifeCamp &amp; Leadership Camp), and the
-                internal leads system
-              </li>
-              <li>
-                Ensured 99%+ uptime, consistent branding, and smooth UX across
-                all platforms — directly supporting revenue from seminar
-                registrations, merchandise sales, and digital class enrollments
-              </li>
+            <ul className="so rv">
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url}>
+                    {s.name} <span>{s.handle}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
       </section>
-
-      {/* Education section */}
-      <section className="mb-8">
-        <h2 className="section-title">Education</h2>
-        <div className="space-y-4">
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Bachelor of Informatics Engineering
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                2014 - 2018
-              </span>
-            </div>
-            <p
-              className="text-sm"
-              style={{ color: "var(--color-accent)" }}
-            >
-              Institute of Technology Nurul Fikri &middot; GPA 3.58
-            </p>
-          </div>
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Web Development Bootcamp
-              </h3>
-              <span
-                className="text-sm shrink-0"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Nov 2018 - Jan 2019
-              </span>
-            </div>
-            <p
-              className="text-sm"
-              style={{ color: "var(--color-accent)" }}
-            >
-              Glints x Binar Academy
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="mb-8">
-        <h2 className="section-title">Certifications</h2>
-        <div className="space-y-3">
-          <a
-            href="https://www.credly.com/badges/4a070cec-0302-4025-ad9b-9213d74f45c1/linked_in_profile"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 rounded-xl no-underline hover:no-underline transition-opacity hover:opacity-90"
-            style={{ backgroundColor: "var(--color-surface)" }}
-          >
-            <Image
-              src="https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png"
-              alt="AWS Certified Cloud Practitioner Badge"
-              width={72}
-              height={72}
-              className="shrink-0"
-            />
-            <div>
-              <p
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                AWS Certified Cloud Practitioner
-              </p>
-              <p
-                className="text-sm"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Amazon Web Services (CLF-C02) &middot; 2026
-              </p>
-            </div>
-          </a>
-          <a
-            href="https://www.credly.com/badges/17a7de10-cccb-4b16-846d-58d759e0197d"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 rounded-xl no-underline hover:no-underline transition-opacity hover:opacity-90"
-            style={{ backgroundColor: "var(--color-surface)" }}
-          >
-            <Image
-              src="https://images.credly.com/size/680x680/images/3c923d13-42da-4765-995d-59f3030e042a/blob"
-              alt="Create Your First Gemini Enterprise Application Badge"
-              width={72}
-              height={72}
-              className="shrink-0"
-            />
-            <div>
-              <p
-                className="font-semibold"
-                style={{ color: "var(--color-heading)" }}
-              >
-                Create Your First Gemini Enterprise Application
-              </p>
-              <p
-                className="text-sm"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Google Cloud &middot; Skill Badge
-              </p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      {/* I ♥ section */}
-      <section className="mb-8">
-        <h2 className="section-title">I ♥</h2>
-        <p style={{ color: "var(--color-text)" }}>
-          Cloud Architecture, Scalable Systems, Laravel, Open Source, CI/CD,
-          Mentoring, Community Speaking, Building Digital Products
-        </p>
-      </section>
-
-      {/* On the web section */}
-      <section className="mb-4">
-        <h2 className="section-title">On the web</h2>
-        <div className="space-y-2">
-          <a
-            href="https://github.com/fmuiin"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg transition-colors hover:no-underline"
-            style={{ color: "var(--color-primary)" }}
-          >
-            <span>&#64;</span>
-            <span>fmuiin on GitHub</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/fmuiin14/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg transition-colors hover:no-underline"
-            style={{ color: "var(--color-primary)" }}
-          >
-            <span>&#64;</span>
-            <span>fmuiin14 on LinkedIn</span>
-          </a>
-          <a
-            href="mailto:fmuiin14@gmail.com"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg transition-colors hover:no-underline"
-            style={{ color: "var(--color-primary)" }}
-          >
-            <span>&#9993;</span>
-            <span>fmuiin14@gmail.com</span>
-          </a>
-        </div>
-      </section>
-    </>
+      <HomeMotion />
+    </div>
   );
 }

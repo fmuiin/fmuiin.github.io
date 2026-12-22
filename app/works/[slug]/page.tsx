@@ -78,8 +78,8 @@ export default async function WorkDetailPage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg no-underline hover:no-underline hover:opacity-80 transition-opacity"
             style={{
-              backgroundColor: "var(--color-primary)",
-              color: "#ffffff",
+              backgroundColor: "var(--color-cta)",
+              color: "var(--brand-ink)",
             }}
           >
             <Code2 size={14} /> Source
@@ -92,8 +92,8 @@ export default async function WorkDetailPage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-lg no-underline hover:no-underline hover:opacity-80 transition-opacity"
             style={{
-              backgroundColor: "var(--color-primary)",
-              color: "#ffffff",
+              backgroundColor: "var(--color-cta)",
+              color: "var(--brand-ink)",
             }}
           >
             <ExternalLink size={14} /> Demo

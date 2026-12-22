@@ -246,7 +246,7 @@ export function InvoiceGenerator() {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-cta px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-primary/90"
             >
               <Printer size={16} />
               Cetak / Simpan PDF
@@ -291,7 +291,7 @@ export function InvoiceGenerator() {
           </p>
         )}
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] *:min-w-0">
           {/* Editor */}
           <div className="space-y-5">
             <div className="flex gap-1 rounded-lg border border-border bg-surface p-1">
@@ -308,7 +308,7 @@ export function InvoiceGenerator() {
                   className={cn(
                     "flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                     tab === value
-                      ? "bg-primary text-black"
+                      ? "bg-cta text-black"
                       : "text-text-muted hover:text-text"
                   )}
                 >
@@ -688,7 +688,7 @@ export function InvoiceGenerator() {
                       <input
                         type="file"
                         accept="image/*"
-                        className="text-xs text-text-muted file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-black"
+                        className="text-xs text-text-muted file:mr-3 file:rounded-md file:border-0 file:bg-cta file:px-3 file:py-1.5 file:text-black"
                         onChange={(e) => handleLogo(e.target.files?.[0])}
                       />
                       {settings.logo && (

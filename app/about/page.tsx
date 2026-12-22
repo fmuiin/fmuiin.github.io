@@ -30,7 +30,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="mb-3" style={{ color: "var(--color-text)" }}>
-              I&apos;m Fathul, a Software Engineer with 5+ years of experience
+              I&apos;m Fathul, a Software Engineer with 7+ years of experience
               building web applications, business systems, and scalable digital
               products. Based in Jakarta, Indonesia.
             </p>
