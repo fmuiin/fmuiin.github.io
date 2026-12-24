@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Scroll reveal, count-up, badge tilt, card spotlight and career line. */
+/** Scroll reveal, count-up, portrait tilt, card spotlight and career line. */
 export function HomeMotion() {
   useEffect(() => {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

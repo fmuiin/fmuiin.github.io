@@ -18,6 +18,8 @@ import {
 } from "@/content/data/home";
 import { siteConfig } from "@/lib/constants";
 
+const orbitTools = ["Laravel", "React", "Vue.js", "Node.js", "Docker", "Redis"];
+
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
 const socials = [
@@ -75,25 +77,6 @@ function Strip({ items }: { items: string[] }) {
   );
 }
 
-function Barcode() {
-  const bars: { x: number; w: number }[] = [];
-  let x = 0;
-  for (const char of "FATHULMUIINFULLSTACKJAKARTA") {
-    const n = char.charCodeAt(0);
-    for (const w of [1 + (n % 4), 1 + (n % 3)]) {
-      bars.push({ x, w });
-      x += w + 2 + (n % 2);
-    }
-  }
-  return (
-    <svg viewBox={`0 0 ${x} 40`} preserveAspectRatio="none" aria-hidden="true">
-      {bars.map((b) => (
-        <rect key={b.x} x={b.x} width={b.w} height="40" fill="#12201f" />
-      ))}
-    </svg>
-  );
-}
-
 export default function Home() {
   const figures = [
     ...stats,
@@ -134,57 +117,48 @@ export default function Home() {
               </div>
             </div>
             <div className="art" id="badge">
-              <div className="sw">
-                <div className="tilt">
-                  <svg className="lan" viewBox="0 0 180 158" aria-hidden="true">
-                    <path d="M0 0 80 134h20L34 0Z" fill="#e0a800" />
-                    <path d="M180 0 100 134H80L146 0Z" fill="#ffc72c" />
-                    <rect
-                      x="77"
-                      y="128"
-                      width="26"
-                      height="16"
-                      rx="4"
-                      fill="#dfe8e6"
-                    />
-                    <path
-                      d="M84 144v8a6 6 0 0 0 12 0v-8"
-                      fill="none"
-                      stroke="#9fb0ad"
-                      strokeWidth="4"
-                    />
-                  </svg>
-                  <div className="pass">
-                    <div className="hd">All access: front end to back end</div>
-                    <Image
-                      src="/images/fathul.png"
-                      alt="Illustrated portrait of Fathul Muiin, smiling, with round glasses and a plaid shirt"
-                      width={460}
-                      height={460}
-                      priority
-                    />
-                    <div className="nm">
-                      <strong>Fathul Muiin</strong>
-                      Senior Software Engineer, W.Media
-                    </div>
-                    <div className="st">
-                      <Barcode />
-                    </div>
-                  </div>
+              <div className="orb">
+                <span className="glow" aria-hidden="true" />
+                <ul className="orbit" aria-hidden="true">
+                  {orbitTools.map((t, i) => (
+                    <li
+                      key={t}
+                      style={
+                        {
+                          "--a": `${(360 / orbitTools.length) * i}deg`,
+                        } as CSSProperties
+                      }
+                    >
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="face">
+                  <Image
+                    src="/images/fathul.png"
+                    alt="Illustrated portrait of Fathul Muiin, smiling, with round glasses and a plaid shirt"
+                    width={460}
+                    height={460}
+                    priority
+                  />
                 </div>
+                <p className="cap">
+                  <span className="live" aria-hidden="true" />
+                  Senior Software Engineer, W.Media
+                </p>
               </div>
-              <div className="fl" style={{ left: -4, top: "55%" }}>
+              <div className="fl" style={{ left: -8, top: "12%" }}>
                 <b>3x faster</b>registration flow
               </div>
               <div
                 className="fl"
-                style={{ right: -6, top: "37%", animationDelay: "-2.4s" }}
+                style={{ right: -10, top: "34%", animationDelay: "-2.4s" }}
               >
                 <b>AWS</b>certified, 2026
               </div>
               <div
                 className="fl"
-                style={{ right: -2, bottom: 4, animationDelay: "-4.8s" }}
+                style={{ left: -12, top: "56%", animationDelay: "-4.8s" }}
               >
                 <b>500+</b>attendees per event
               </div>
