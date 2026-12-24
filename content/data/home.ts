@@ -10,12 +10,13 @@ export interface Product {
 
 export const stats = [
   { value: "7+", label: "years building for the web" },
-  { value: "1,000+", label: "registrations per W.Media event cycle" },
+  { value: "1,500+", label: "registrations per W.Media event cycle" },
   { value: "80%", label: "shorter release cycle with CI/CD" },
 ];
 
 export const teams = [
   "W.Media",
+  "Tugu Reasuransi Indonesia",
   "MNC Portal Indonesia",
   "Okezone",
   "SINDOnews",
@@ -35,6 +36,7 @@ export const tools = [
   "React",
   "Vue.js",
   "TypeScript",
+  "Python",
   "WordPress",
   "PostgreSQL",
   "MySQL",
@@ -111,12 +113,12 @@ export const moreProjects = [
     stack: "Next.js, Laravel, PostgreSQL, Redis, OpenAI API",
   },
   {
-    name: "Reinsurance Management System",
+    name: "Blips Life",
     category: "Business",
-    summary: "Treaties, claims and financial reporting",
+    summary: "Life reinsurance core system for Tugu Reasuransi",
     detail:
-      "Moves complex reinsurance work off spreadsheets, with automated calculations, audit trails and regulatory reports.",
-    stack: "Laravel, Vue.js, PostgreSQL, Redis, Docker",
+      "Underwriting, treaty and facultative acceptance, claims and premium and fund processing in one system. Claims are processed about 40% faster, and heavy reports load about 60% faster.",
+    stack: "Laravel, Python, PostgreSQL, Vue.js",
   },
   {
     name: "GrowthPedia",
@@ -150,14 +152,6 @@ export const moreProjects = [
       "Handled 200+ bookings a month and roughly halved the clinic’s admin workload.",
     stack: "Rynest Technology",
   },
-  {
-    name: "Blips Life",
-    category: "Education & health",
-    summary: "Healthy habits with accountability partners",
-    detail:
-      "A mobile app with social challenges and streaks that keep a routine going.",
-    stack: "React Native, Laravel, MySQL, Firebase",
-  },
 ];
 
 export const jobs = [
@@ -166,8 +160,17 @@ export const jobs = [
     role: "Senior Software Engineer",
     company: "W.Media Global, Singapore (remote)",
     points: [
-      "Lead three core products: the ticketing platform, the event app and custom WordPress plugins.",
-      "Set up automated testing and deployment, taking releases from hours to minutes.",
+      "Lead three core products: the ticketing platform, the event app and custom WordPress plugins, serving 1,500+ registrations per event cycle.",
+      "Set up CI/CD with GitHub Actions and Docker-based environments, taking releases from hours to minutes.",
+    ],
+  },
+  {
+    period: "Aug 2024 – Jul 2026",
+    role: "Full-Stack Engineer (part-time contract)",
+    company: "Tugu Reasuransi Indonesia, Jakarta (hybrid)",
+    points: [
+      "Built Blips Life, the company’s life reinsurance core system, starting on the back end and later owning the front end too.",
+      "Cut claim processing time by about 40% and heavy report load times by about 60%.",
     ],
   },
   {
@@ -182,18 +185,18 @@ export const jobs = [
   {
     period: "Oct 2020 – Aug 2021",
     role: "Web Developer",
-    company: "Rynest Technology Indomedia, Depok",
+    company: "Rynest Technology Indonesia, Depok",
     points: [
       "Delivered four client projects in education, certification and healthcare, all on time.",
     ],
   },
   {
-    period: "Jul 2019 – Sep 2020",
+    period: "Mar 2019 – Sep 2020",
     role: "Web Developer",
     company: "Merry Riana Group, Jakarta",
     points: [
-      "Built 20+ landing pages that brought in thousands of leads for seminars and courses.",
-      "Maintained six web platforms with uptime above 99%.",
+      "Built 20+ landing pages for campaigns that contributed to 40,000+ student enrolments.",
+      "Maintained 6+ web platforms with uptime above 99%.",
     ],
   },
 ];

@@ -18,7 +18,6 @@ const projectSlugs = [
   "careerlift",
   "growthpedia",
   "blips-life",
-  "reinsurance-management-system",
 ];
 
 function getAllPosts() {
@@ -91,7 +90,8 @@ function generateSitemap() {
     { url: "", priority: "1.0" },
     { url: "/works", priority: "0.8" },
     { url: "/posts", priority: "0.8" },
-    { url: "/uses", priority: "0.6" },
+    { url: "/about", priority: "0.6" },
+    { url: "/yapping", priority: "0.5" },
     { url: "/invoice", priority: "0.3" },
   ];
 

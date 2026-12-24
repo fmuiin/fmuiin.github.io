@@ -16,18 +16,6 @@ export interface Project {
   featured: boolean;
 }
 
-export interface Experience {
-  id: string;
-  company: string;
-  role: string;
-  duration: string;
-  startDate: string;
-  endDate: string;
-  achievements: string[];
-  technologies: string[];
-  logo?: string;
-}
-
 export interface BlogPost {
   slug: string;
   title: string;

@@ -4,7 +4,6 @@ import {
   BookOpen,
   BriefcaseBusiness,
   FileSpreadsheet,
-  HeartPulse,
   ShieldCheck,
   Ticket,
   type LucideIcon,
@@ -34,11 +33,6 @@ const covers: Record<
     background: "linear-gradient(135deg,#083c42,#0c5259)",
   },
   "blips-life": {
-    icon: HeartPulse,
-    background: "linear-gradient(135deg,#e9f3f1,#b8dcd5)",
-    dark: true,
-  },
-  "reinsurance-management-system": {
     icon: FileSpreadsheet,
     background: "linear-gradient(135deg,#0f6f6c,#083c42)",
   },

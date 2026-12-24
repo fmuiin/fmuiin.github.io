@@ -132,56 +132,26 @@ export const projects: Project[] = [
     slug: "blips-life",
     title: "Blips Life",
     description:
-      "Social wellness platform that gamifies healthy habits and connects users with accountability partners for sustainable lifestyle changes.",
+      "End-to-end life reinsurance core system (insurtech) for Tugu Reasuransi Indonesia, covering underwriting, acceptance, claims, and premium and fund processing.",
     coverImage: "/images/projects/blips.png",
     overview:
-      "Developed a mobile-first wellness platform that combines habit tracking with social accountability features to help users build and maintain healthy routines.",
+      "Built and maintained Blips Life, Tugure’s core system for life reinsurance. It covers underwriting, treaty and facultative acceptance, direct and indirect business, claims, and premium and fund processing. I started on the backend and later took ownership of the frontend as well.",
     problem:
-      "Most habit-tracking apps fail because they lack social motivation and become tedious to use after the initial novelty wears off.",
+      "Claims and fund entry ran partly outside the system, which slowed claim processing, and heavy policy, premium and reporting pages took a long time to load.",
     solution:
-      "Built a gamified platform with social challenges, streak systems, and accountability partnerships that make habit building engaging and sustainable.",
+      "Developed core backend modules for underwriting, claims and fund input so the whole claims and fund-entry process runs in-system, then built the Vue.js screens that 30+ staff use for that work every day. Claim processing time dropped by about 40%, heavy report and page loads by about 60%, and manual data-entry errors by about 50%.",
     architecture:
-      "React Native mobile app with Laravel API, MySQL database, Firebase for push notifications, and Redis for leaderboards.",
-    techStack: ["React Native", "Laravel", "MySQL", "Firebase", "Redis"],
+      "Laravel and Python services on PostgreSQL for business logic, policy, premium and reporting data, with a Vue.js frontend.",
+    techStack: ["Laravel", "Python", "PostgreSQL", "Vue.js"],
     challenges: [
-      "Designing engaging gamification without being manipulative",
-      "Building real-time social features at scale",
-      "Optimizing mobile performance for daily interactions",
+      "Modelling treaty and facultative reinsurance business in code",
+      "Speeding up heavy policy, premium and reporting queries",
+      "Taking over an existing frontend while keeping daily operations running",
     ],
     keyLearnings: [
-      "Gamification design principles",
-      "Push notification strategies for engagement",
-      "Mobile-first API design patterns",
-    ],
-    screenshots: [],
-    githubLink: undefined,
-    demoLink: undefined,
-    featured: true,
-  },
-  {
-    slug: "reinsurance-management-system",
-    title: "Reinsurance Management System",
-    description:
-      "Enterprise reinsurance platform managing complex treaty structures, claims processing, and financial reporting for insurance companies.",
-    coverImage: "/images/projects/reinsurance.png",
-    overview:
-      "Built an enterprise system for managing reinsurance operations including treaty management, premium calculations, claims processing, and regulatory reporting.",
-    problem:
-      "Insurance companies relied on spreadsheets and legacy systems for managing complex reinsurance treaties, leading to errors and compliance risks.",
-    solution:
-      "Developed a modern web-based platform with automated calculations, audit trails, and comprehensive reporting that integrates with existing insurance systems.",
-    architecture:
-      "Laravel enterprise application with PostgreSQL, complex business logic layer, PDF generation, and Excel import/export capabilities.",
-    techStack: ["Laravel", "PostgreSQL", "Vue.js", "Redis", "Docker", "AWS"],
-    challenges: [
-      "Modeling complex reinsurance treaty structures in code",
-      "Ensuring calculation accuracy for financial compliance",
-      "Migrating data from legacy systems without downtime",
-    ],
-    keyLearnings: [
-      "Domain-driven design for complex business logic",
-      "Financial calculation precision in software",
-      "Enterprise system migration strategies",
+      "Reinsurance domain modelling: treaties, facultative acceptance and claims",
+      "PostgreSQL query optimisation for reporting-heavy workloads",
+      "Owning both backend and frontend of a system used daily by operations staff",
     ],
     screenshots: [],
     githubLink: undefined,
