@@ -7,6 +7,7 @@ import { HomeMotion } from "@/components/home/HomeMotion";
 import { MoreProjects } from "@/components/home/MoreProjects";
 import { ProductArt } from "@/components/home/ProductArt";
 import {
+  approach,
   articles,
   jobs,
   moreProjects,
@@ -18,7 +19,14 @@ import {
 } from "@/content/data/home";
 import { siteConfig } from "@/lib/constants";
 
-const orbitTools = ["Laravel", "React", "Vue.js", "Node.js", "Docker", "Redis"];
+const orbitTools = [
+  "Python",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Laravel",
+  "Docker",
+];
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
@@ -100,12 +108,12 @@ export default function Home() {
           <div className="in hero">
             <div>
               <p className="hi">Hi, I’m Fathul</p>
-              <h1>I build the software that gets people through the door</h1>
+              <h1>I build AI and software that teams actually use</h1>
               <p>
-                Full-stack software engineer in Jakarta. I build event
-                ticketing, attendee apps and business platforms with Laravel,
-                Node.js, React and Vue, and I teach other developers how to do
-                the same.
+                Senior full-stack engineer and solution architect in Jakarta. I
+                work with the people who run the process, from reinsurance
+                claims to event ticketing, then design, build and ship the
+                system. Now focused on applied AI.
               </p>
               <div className="acts">
                 <a className="btn" href="#work">
@@ -148,7 +156,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="fl" style={{ left: -8, top: "12%" }}>
-                <b>3x faster</b>registration flow
+                <b>40% faster</b>claims processing
               </div>
               <div
                 className="fl"
@@ -160,7 +168,7 @@ export default function Home() {
                 className="fl"
                 style={{ left: -12, top: "56%", animationDelay: "-4.8s" }}
               >
-                <b>500+</b>attendees per event
+                <b>850+</b>exercises, own SaaS
               </div>
             </div>
           </div>
@@ -191,7 +199,7 @@ export default function Home() {
 
       <section className="band" id="work">
         <div className="in">
-          <h2 className="rv">Products I’ve built and shipped</h2>
+          <h2 className="rv">Products and systems I’ve built</h2>
           <div className="bento">
             {products.map((p, i) => (
               <article
@@ -221,9 +229,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="band" id="approach">
+        <div className="in">
+          <h2 className="rv">How I work with a team</h2>
+          <div className="g3">
+            {approach.map((a, i) => (
+              <div key={a.title} className="bx rv" style={delay(`${i * 90}ms`)}>
+                <h3>{a.title}</h3>
+                <p className="m">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="band" id="career">
         <div className="in">
-          <h2 className="rv">From landing pages to platforms</h2>
+          <h2 className="rv">From landing pages to solution architecture</h2>
           <div id="jobs">
             {jobs.map((j) => (
               <article key={j.period} className="job rv">
@@ -277,27 +299,25 @@ export default function Home() {
           <div className="sv">
             <div className="bx rv">
               <svg viewBox="0 0 48 48" aria-hidden="true">
-                <path
-                  d="M4 12h40v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8z"
+                <rect
+                  x="5"
+                  y="12"
+                  width="38"
+                  height="28"
+                  rx="9"
                   fill="#ffc72c"
                 />
                 <path
-                  d="M30 14v20"
+                  d="M24 12V5M17 24v5M31 24v5"
                   stroke="#083c42"
-                  strokeWidth="2.5"
-                  strokeDasharray="3 3"
-                />
-                <path
-                  d="M11 21h12M11 27h8"
-                  stroke="#083c42"
-                  strokeWidth="3"
+                  strokeWidth="3.5"
                   strokeLinecap="round"
                 />
               </svg>
-              <h3>Event and registration systems</h3>
+              <h3>Applied AI</h3>
               <p className="m">
-                Multi-tier tickets, dynamic pricing, Stripe payments, attendee
-                apps and sponsor features.
+                LLM features inside real products, such as document analysis and
+                recommendations, plus safety evaluation before release.
               </p>
             </div>
             <div className="bx rv" style={delay("90ms")}>
@@ -326,29 +346,35 @@ export default function Home() {
                   strokeLinecap="round"
                 />
               </svg>
-              <h3>Web apps and internal tools</h3>
+              <h3>Systems for operations teams</h3>
               <p className="m">
-                From requirements to production with Laravel or Node.js, and
-                React or Vue.
+                ERP, CRM, claims and internal tools, from requirements to
+                production. Custom WordPress plugins too.
               </p>
             </div>
             <div className="bx rv" style={delay("180ms")}>
               <svg viewBox="0 0 48 48" aria-hidden="true">
                 <path
-                  d="M6 16h10a6 6 0 1 1 12 0h10v10a6 6 0 1 1 0 12v5H6z"
+                  d="M4 12h40v8a4 4 0 0 0 0 8v8H4v-8a4 4 0 0 0 0-8z"
                   fill="#ffc72c"
                 />
                 <path
-                  d="M14 30h14"
+                  d="M30 14v20"
+                  stroke="#083c42"
+                  strokeWidth="2.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M11 21h12M11 27h8"
                   stroke="#083c42"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />
               </svg>
-              <h3>WordPress beyond the plugin store</h3>
+              <h3>Event and registration systems</h3>
               <p className="m">
-                Custom plugins and themes for needs that ready-made plugins
-                don’t cover, plus performance work.
+                Multi-tier tickets, dynamic pricing, Stripe payments, attendee
+                apps and sponsor features.
               </p>
             </div>
             <div className="bx rv" style={delay("270ms")}>
@@ -371,7 +397,7 @@ export default function Home() {
                 Automated tests, CI/CD with GitHub Actions, Docker, Redis
                 caching and AWS setup.
               </p>
-            </div>{" "}
+            </div>
           </div>
         </div>
       </section>
@@ -385,7 +411,8 @@ export default function Home() {
               <p>
                 I mentor students, career changers and teachers through
                 Indonesia’s developer programmes, and speak about Laravel,
-                databases and working as an engineer.
+                databases and working as an engineer. SelangkahLabs carries that
+                on with AI, data and cloud practice.
               </p>
             </div>
             <ul id="talks">
@@ -437,7 +464,7 @@ export default function Home() {
           />
           <div className="in ct">
             <div className="rv">
-              <h2>Have a system to build, or a class to teach?</h2>
+              <h2>Have a process that needs better software or AI?</h2>
               <a className="mail" href={`mailto:${siteConfig.email}`}>
                 {siteConfig.email}
               </a>

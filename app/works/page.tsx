@@ -4,6 +4,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   FileSpreadsheet,
+  GraduationCap,
   ShieldCheck,
   Ticket,
   type LucideIcon,
@@ -14,6 +15,10 @@ const covers: Record<
   string,
   { icon: LucideIcon; background: string; dark?: boolean }
 > = {
+  selangkahlabs: {
+    icon: GraduationCap,
+    background: "linear-gradient(135deg,#17908a,#0c5259)",
+  },
   "wmedia-ticketing-system": {
     icon: Ticket,
     background: "linear-gradient(135deg,#0c5259,#17908a)",
@@ -53,8 +58,8 @@ export default function WorksPage() {
         Works
       </h1>
       <p className="mb-8" style={{ color: "var(--color-text-muted)" }}>
-        Projects I&apos;ve built throughout my career — from enterprise systems
-        to AI-powered platforms.
+        Projects I&apos;ve built throughout my career — from my own SaaS and
+        AI projects to enterprise core systems.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

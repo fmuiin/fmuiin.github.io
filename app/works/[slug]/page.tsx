@@ -96,7 +96,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
               color: "var(--brand-ink)",
             }}
           >
-            <ExternalLink size={14} /> Demo
+            <ExternalLink size={14} /> Live site
           </a>
         )}
       </div>

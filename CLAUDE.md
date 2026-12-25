@@ -24,11 +24,11 @@ Personal portfolio and blog built with Next.js 16 (App Router), React 19 and Tai
 
 **Content lives in two places:**
 - Blog posts: `content/blog/*.mdx` with front matter `title`, `excerpt`, `date`, `tags`. `lib/mdx.ts` reads them with `fs` at build time, and `components/shared/MdxContent.tsx` renders them through `next-mdx-remote` with remark-gfm, rehype-slug and rehype-highlight. The file name is the slug.
-- Everything else is typed TS data in `content/data/*.ts`, for example `projects.ts` (drives `/works/[slug]`) and `home.ts` (homepage text, products, jobs, talks). The shared types are in `types/index.ts`.
+- Everything else is typed TS data in `content/data/*.ts`, for example `projects.ts` (drives `/works/[slug]`) and `home.ts` (homepage text, products, approach, jobs, talks). The shared types are in `types/index.ts`.
 
 **RSS and sitemap are generated before the build.** `scripts/generate-rss.mjs` writes `public/feed.xml` and `public/sitemap.xml`, and both files are committed. The script keeps its own hardcoded `projectSlugs` list and static page list. When you add, remove or rename a project in `content/data/projects.ts` or a top-level page, update that script too.
 
-**Notes (`/notes`) use Supabase from the browser.** The values in `lib/notes-config.ts` come from `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. In CI they are GitHub Actions *variables*; locally they go in `.env.local`. When they are unset, `notesConfigured` is false, the Notes nav link in `lib/constants.ts` is hidden and `NotesApp` shows nothing. Privacy depends entirely on row level security in `supabase/notes.sql`. Only the publishable/anon key ever goes in this public repo, never a `service_role` key. The README has the setup steps.
+**Notes (`/notes`) use Supabase from the browser.** The values in `lib/notes-config.ts` come from `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. In CI they are GitHub Actions *variables*; locally they go in `.env.local`. When they are unset, `notesConfigured` is false, the Notes footer link (`toolItems` in `lib/constants.ts`) is hidden and `NotesApp` shows nothing. Privacy depends entirely on row level security in `supabase/notes.sql`. Only the publishable/anon key ever goes in this public repo, never a `service_role` key. The README has the setup steps.
 
 **Invoice (`/invoice`)** is a fully client-side generator: `components/invoice/*`, `lib/invoice.ts` and `content/data/invoice.ts`.
 

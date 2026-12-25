@@ -46,7 +46,7 @@ export default function RootLayout({
     "@type": "Person",
     name: siteConfig.name,
     url: siteConfig.url,
-    jobTitle: "Full Stack Software Engineer",
+    jobTitle: "Senior Software Engineer and Solution Architect",
     sameAs: [siteConfig.github, siteConfig.linkedin],
     description: siteConfig.description,
   };

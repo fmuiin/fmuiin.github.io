@@ -9,10 +9,11 @@ const siteConfig = {
   name: "Fathul Muiin",
   url: "https://fmuiin.github.io",
   description:
-    "Full Stack Software Engineer building scalable software that solves real-world business problems.",
+    "Senior full-stack engineer and solution architect in Jakarta, building AI and business software that teams use in production.",
 };
 
 const projectSlugs = [
+  "selangkahlabs",
   "wmedia-ticketing-system",
   "trustevolve-ai",
   "careerlift",

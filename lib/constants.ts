@@ -3,9 +3,9 @@ import { notesConfigured } from "@/lib/notes-config";
 
 export const siteConfig = {
   name: "Fathul Muiin",
-  title: "Fathul Muiin - Homepage",
+  title: "Fathul Muiin - Full-Stack and Applied AI Engineer",
   description:
-    "Fathul Muiin's homepage. Full Stack Software Engineer building scalable software that solves real-world business problems.",
+    "Fathul Muiin. Senior full-stack engineer and solution architect in Jakarta, building AI and business software that teams use in production.",
   url: "https://fmuiin.github.io",
   github: "https://github.com/fmuiin",
   linkedin: "https://www.linkedin.com/in/fmuiin14/",
@@ -19,6 +19,10 @@ export const navItems: NavItem[] = [
   { label: "Posts", href: "/posts" },
   { label: "Yapping", href: "/yapping" },
   { label: "About", href: "/about" },
+];
+
+// Personal tools, linked from the footer
+export const toolItems: NavItem[] = [
   { label: "Invoice", href: "/invoice" },
   // Only shown once Supabase is configured (see README)
   ...(notesConfigured ? [{ label: "Notes", href: "/notes" }] : []),

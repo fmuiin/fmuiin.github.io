@@ -2,6 +2,142 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "selangkahlabs",
+    title: "SelangkahLabs",
+    description:
+      "My own SaaS for practising job skills, with 850+ case-based exercises in SQL, Python, AWS, AI and IELTS that are graded in the browser.",
+    coverImage: "/images/projects/selangkahlabs.png",
+    overview:
+      "SelangkahLabs is a freemium learning platform I designed, built and run on my own. It covers 20+ topics in Indonesian and English, including AI engineering and forward deployed engineering tracks.",
+    problem:
+      "People moving into tech or AI roles need practice on realistic work cases, without installing anything or waiting for someone to mark their answers.",
+    solution:
+      "Learners run SQL and Python in the browser and get immediate feedback. Paid memberships work through QRIS and bank virtual accounts, and finished tracks earn a PDF certificate with a verification link.",
+    architecture:
+      "React and TypeScript frontend with a Node.js and Express API on PostgreSQL. It runs in Docker on a VPS behind Cloudflare, with off-site database backups to R2 and uptime monitoring.",
+    techStack: [
+      "React",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Docker",
+      "Cloudflare",
+    ],
+    challenges: [
+      "Running and grading learners’ code directly in the browser",
+      "Activating memberships automatically after local payment methods",
+      "Keeping a production service reliable as a team of one",
+    ],
+    keyLearnings: [
+      "Owning a product end to end, from content and pricing to backups",
+      "Integrating Indonesian payment methods",
+      "Keeping infrastructure small enough for one person to run",
+    ],
+    screenshots: [],
+    githubLink: undefined,
+    demoLink: "https://selangkahlabs.com",
+    featured: true,
+  },
+  {
+    slug: "trustevolve-ai",
+    title: "TrustEvolveAI",
+    description:
+      "Open-source platform that evaluates LLM safety across seven categories before a model or prompt reaches production.",
+    coverImage: "/images/projects/trustevolve.png",
+    overview:
+      "TrustEvolveAI brings automated testing to LLM applications. It checks prompt injection, jailbreaks, hallucination, toxicity, privacy leakage, bias and robustness. The evaluation workflow runs end to end, and the project is in active development.",
+    problem:
+      "Traditional software goes through unit tests, integration tests and security audits, but LLM applications often ship without comparable safety checks.",
+    solution:
+      "Teams connect a model provider, run evaluations and get a weighted safety score with pass, warning and fail thresholds. The platform compares OpenAI, Claude, Gemini and OpenRouter models, runs on a schedule, flags regressions and exports PDF, HTML or JSON reports.",
+    architecture:
+      "Next.js frontend and FastAPI backend on PostgreSQL, with Redis and ARQ workers running evaluations asynchronously. Everything runs through Docker Compose, with a GitHub Actions pipeline for linting, type checks and tests.",
+    techStack: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "DeepEval",
+      "Presidio",
+      "Docker",
+    ],
+    challenges: [
+      "Scoring outputs that change from run to run",
+      "Combining pattern matching with semantic analysis",
+      "Running long evaluations without blocking the app",
+    ],
+    keyLearnings: [
+      "Treating LLM safety as a repeatable test, not a one-time audit",
+      "Detecting regressions between model versions",
+      "Measuring faithfulness against reference answers",
+    ],
+    screenshots: [],
+    githubLink: "https://github.com/fmuiin/trustevolveai",
+    demoLink: undefined,
+    featured: true,
+  },
+  {
+    slug: "blips-life",
+    title: "Blips Life",
+    description:
+      "End-to-end life reinsurance core system (insurtech) for Tugu Reasuransi Indonesia, covering underwriting, acceptance, claims, and premium and fund processing.",
+    coverImage: "/images/projects/blips.png",
+    overview:
+      "Built and maintained Blips Life, Tugure’s core system for life reinsurance. It covers underwriting, treaty and facultative acceptance, direct and indirect business, claims, and premium and fund processing. I started on the backend and later took ownership of the frontend as well.",
+    problem:
+      "Claims and fund entry ran partly outside the system, which slowed claim processing, and heavy policy, premium and reporting pages took a long time to load.",
+    solution:
+      "Developed core backend modules for underwriting, claims and fund input so the whole claims and fund-entry process runs in-system, then built the Vue.js screens that 30+ staff use for that work every day. Claim processing time dropped by about 40%, heavy report and page loads by about 60%, and manual data-entry errors by about 50%.",
+    architecture:
+      "Laravel and Python services on PostgreSQL for business logic, policy, premium and reporting data, with a Vue.js frontend.",
+    techStack: ["Laravel", "Python", "PostgreSQL", "Vue.js"],
+    challenges: [
+      "Modelling treaty and facultative reinsurance business in code",
+      "Speeding up heavy policy, premium and reporting queries",
+      "Taking over an existing frontend while keeping daily operations running",
+    ],
+    keyLearnings: [
+      "Reinsurance domain modelling: treaties, facultative acceptance and claims",
+      "PostgreSQL query optimisation for reporting-heavy workloads",
+      "Owning both backend and frontend of a system used daily by operations staff",
+    ],
+    screenshots: [],
+    githubLink: undefined,
+    demoLink: undefined,
+    featured: true,
+  },
+  {
+    slug: "careerlift",
+    title: "CareerLift",
+    description:
+      "Career development platform with AI-powered resume analysis, job matching, and personalized learning path recommendations.",
+    coverImage: "/images/projects/careerlift.png",
+    overview:
+      "Created a comprehensive career development platform that helps professionals optimize their resumes, find matching opportunities, and build targeted skills.",
+    problem:
+      "Job seekers struggle to optimize their profiles for ATS systems and identify the right skill gaps to address for their target roles.",
+    solution:
+      "Developed an AI-powered platform that analyzes resumes against job descriptions, provides optimization suggestions, and recommends personalized learning paths.",
+    architecture:
+      "Next.js frontend with Laravel API backend, PostgreSQL database, Redis queues, and OpenAI integration for NLP processing.",
+    techStack: ["Next.js", "Laravel", "PostgreSQL", "Redis", "OpenAI API", "AWS"],
+    challenges: [
+      "Parsing diverse resume formats accurately",
+      "Building meaningful job-resume matching algorithms",
+      "Creating personalized learning recommendations at scale",
+    ],
+    keyLearnings: [
+      "NLP techniques for document analysis",
+      "Recommendation system architecture",
+      "Building user-centric AI features",
+    ],
+    screenshots: [],
+    githubLink: undefined,
+    demoLink: undefined,
+    featured: true,
+  },
+  {
     slug: "wmedia-ticketing-system",
     title: "W.Media Ticketing System",
     description:
@@ -32,73 +168,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "trustevolve-ai",
-    title: "TrustEvolveAI",
-    description:
-      "AI-powered trust scoring platform that analyzes business relationships and provides intelligent risk assessment recommendations.",
-    coverImage: "/images/projects/trustevolve.png",
-    overview:
-      "Developed an AI-driven platform that evaluates trust metrics in business relationships using machine learning models and natural language processing.",
-    problem:
-      "Businesses needed an automated way to assess and monitor trustworthiness of their partners and vendors without manual due diligence for every transaction.",
-    solution:
-      "Built an AI pipeline that aggregates data from multiple sources, applies ML models for risk scoring, and provides actionable insights through an intuitive dashboard.",
-    architecture:
-      "Monolithic Laravel application with Python ML microservice, PostgreSQL database, Redis caching, and React dashboard.",
-    techStack: [
-      "Laravel",
-      "React",
-      "Python",
-      "PostgreSQL",
-      "Redis",
-      "OpenAI API",
-    ],
-    challenges: [
-      "Integrating multiple data sources with varying reliability",
-      "Building explainable AI models for compliance requirements",
-      "Optimizing ML inference for real-time scoring",
-    ],
-    keyLearnings: [
-      "Prompt engineering for structured data extraction",
-      "Building hybrid AI systems combining rules and ML",
-      "Data pipeline architecture for ML applications",
-    ],
-    screenshots: [],
-    githubLink: "https://github.com/fmuiin/trustevolve-ai",
-    demoLink: undefined,
-    featured: true,
-  },
-  {
-    slug: "careerlift",
-    title: "CareerLift",
-    description:
-      "Career development platform with AI-powered resume analysis, job matching, and personalized learning path recommendations.",
-    coverImage: "/images/projects/careerlift.png",
-    overview:
-      "Created a comprehensive career development platform that helps professionals optimize their resumes, find matching opportunities, and build targeted skills.",
-    problem:
-      "Job seekers struggle to optimize their profiles for ATS systems and identify the right skill gaps to address for their target roles.",
-    solution:
-      "Developed an AI-powered platform that analyzes resumes against job descriptions, provides optimization suggestions, and recommends personalized learning paths.",
-    architecture:
-      "Next.js frontend with Laravel API backend, PostgreSQL database, Redis queues, and OpenAI integration for NLP processing.",
-    techStack: ["Next.js", "Laravel", "PostgreSQL", "Redis", "OpenAI API", "AWS"],
-    challenges: [
-      "Parsing diverse resume formats accurately",
-      "Building meaningful job-resume matching algorithms",
-      "Creating personalized learning recommendations at scale",
-    ],
-    keyLearnings: [
-      "NLP techniques for document analysis",
-      "Recommendation system architecture",
-      "Building user-centric AI features",
-    ],
-    screenshots: [],
-    githubLink: "https://github.com/fmuiin/careerlift",
-    demoLink: undefined,
-    featured: true,
-  },
-  {
     slug: "growthpedia",
     title: "GrowthPedia",
     description:
@@ -122,36 +191,6 @@ export const projects: Project[] = [
       "Search engine integration patterns",
       "Collaborative editing architecture",
       "Metrics-driven product development",
-    ],
-    screenshots: [],
-    githubLink: undefined,
-    demoLink: undefined,
-    featured: true,
-  },
-  {
-    slug: "blips-life",
-    title: "Blips Life",
-    description:
-      "End-to-end life reinsurance core system (insurtech) for Tugu Reasuransi Indonesia, covering underwriting, acceptance, claims, and premium and fund processing.",
-    coverImage: "/images/projects/blips.png",
-    overview:
-      "Built and maintained Blips Life, Tugure’s core system for life reinsurance. It covers underwriting, treaty and facultative acceptance, direct and indirect business, claims, and premium and fund processing. I started on the backend and later took ownership of the frontend as well.",
-    problem:
-      "Claims and fund entry ran partly outside the system, which slowed claim processing, and heavy policy, premium and reporting pages took a long time to load.",
-    solution:
-      "Developed core backend modules for underwriting, claims and fund input so the whole claims and fund-entry process runs in-system, then built the Vue.js screens that 30+ staff use for that work every day. Claim processing time dropped by about 40%, heavy report and page loads by about 60%, and manual data-entry errors by about 50%.",
-    architecture:
-      "Laravel and Python services on PostgreSQL for business logic, policy, premium and reporting data, with a Vue.js frontend.",
-    techStack: ["Laravel", "Python", "PostgreSQL", "Vue.js"],
-    challenges: [
-      "Modelling treaty and facultative reinsurance business in code",
-      "Speeding up heavy policy, premium and reporting queries",
-      "Taking over an existing frontend while keeping daily operations running",
-    ],
-    keyLearnings: [
-      "Reinsurance domain modelling: treaties, facultative acceptance and claims",
-      "PostgreSQL query optimisation for reporting-heavy workloads",
-      "Owning both backend and frontend of a system used daily by operations staff",
     ],
     screenshots: [],
     githubLink: undefined,
