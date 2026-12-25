@@ -3,9 +3,9 @@
   <channel>
     <title>Fathul Muiin - Posts</title>
     <link>https://fmuiin.github.io/posts</link>
-    <description>Full Stack Software Engineer building scalable software that solves real-world business problems.</description>
+    <description>Senior full-stack engineer and solution architect in Jakarta, building AI and business software that teams use in production.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 23:35:22 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:40:37 GMT</lastBuildDate>
     <atom:link href="https://fmuiin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Optimizing Laravel Development with Kiro AI: A W Media Ticketing System Case Study</title>

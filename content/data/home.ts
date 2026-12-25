@@ -1,6 +1,6 @@
 // Everything the homepage says. Edit here; no component changes needed.
 export interface Product {
-  id: "tickets" | "apps" | "submit" | "openads" | "selangkah";
+  id: "selangkah" | "trustevolve" | "blips" | "arsata" | "tickets";
   name: string;
   url?: string;
   text: string;
@@ -16,6 +16,7 @@ export const stats = [
 
 export const teams = [
   "W.Media",
+  "Arsata",
   "Tugu Reasuransi Indonesia",
   "MNC Portal Indonesia",
   "Okezone",
@@ -29,24 +30,59 @@ export const teams = [
 ];
 
 export const tools = [
-  "Laravel",
-  "PHP",
+  "Python",
+  "TypeScript",
   "Node.js",
   "Express",
   "React",
   "Vue.js",
-  "TypeScript",
-  "Python",
-  "WordPress",
+  "FastAPI",
+  "OpenAI API",
+  "Claude Code",
+  "Laravel",
+  "PHP",
   "PostgreSQL",
   "MySQL",
   "Redis",
   "Docker",
   "AWS",
+  "Cloudflare",
   "GitHub Actions",
+  "WhatsApp Business API",
+  "WordPress",
 ];
 
 export const products: Product[] = [
+  {
+    id: "selangkah",
+    name: "SelangkahLabs",
+    url: "https://selangkahlabs.com",
+    text: "My own SaaS for job skills: 850+ case-based exercises in SQL, Python, AWS, AI and IELTS, with code that runs and is graded in the browser. It includes learning paths for AI engineering and forward deployed engineering.",
+    stack: "React, TypeScript, Express, PostgreSQL, Docker, Cloudflare",
+    highlight: "Designed, built and run solo",
+  },
+  {
+    id: "trustevolve",
+    name: "TrustEvolveAI",
+    url: "https://github.com/fmuiin/trustevolveai",
+    text: "An open-source platform that tests LLM safety before release: prompt injection, jailbreaks, hallucination, toxicity, privacy leakage, bias and robustness. It compares providers and flags regressions between model versions.",
+    stack: "Python, FastAPI, Next.js, PostgreSQL, Redis, DeepEval",
+    highlight: "Open source, in active development",
+  },
+  {
+    id: "blips",
+    name: "Blips Life",
+    text: "The life reinsurance core system at Tugu Reasuransi Indonesia: underwriting, treaty and facultative acceptance, claims, and premium and fund processing. More than 30 staff use its claims and fund screens every day.",
+    stack: "Laravel, Python, PostgreSQL, Vue.js",
+    highlight: "Claims processed about 40% faster",
+  },
+  {
+    id: "arsata",
+    name: "PunyaIzin ERP and CRM",
+    text: "The internal ERP for Arsata’s business-licensing unit, plus a CRM connected to WhatsApp for day-to-day work with customers. I designed the architecture and look after the infrastructure.",
+    stack: "Laravel, MySQL, Reverb, WhatsApp Business API",
+    highlight: "Architecture to operations",
+  },
   {
     id: "tickets",
     name: "tickets.w.media",
@@ -55,55 +91,9 @@ export const products: Product[] = [
     stack: "Laravel, Vue.js, Redis, Stripe",
     highlight: "Registration 3x faster than before",
   },
-  {
-    id: "apps",
-    name: "apps.w.media",
-    url: "https://apps.w.media",
-    text: "A progressive web app for event attendees: login, booking, agenda, chat, ratings and sponsor features. Ready to be packaged for iOS and Android.",
-    stack: "React, PWA, Capacitor",
-    highlight: "500+ attendees served per event",
-  },
-  {
-    id: "submit",
-    name: "submit.w.media",
-    text: "An in-house awards submission system, built so the team no longer depends on paid plugins.",
-    stack: "W.Media, internal product",
-    highlight: "Replaces paid plugins",
-  },
-  {
-    id: "openads",
-    name: "OpenAds",
-    text: "W.Media’s own ad server and dashboard, which took over from the Advanced Ads WordPress plugin.",
-    stack: "W.Media, internal product",
-    highlight: "In place of a WordPress plugin",
-  },
-  {
-    id: "selangkah",
-    name: "SelangkahLabs",
-    url: "https://selangkahlabs.com",
-    text: "My own product: a learning platform for practising SQL, Python, AI and IELTS in the browser, in Indonesian and English.",
-    stack: "React, TypeScript, Express, Docker",
-    highlight: "Designed, built and run solo",
-  },
 ];
 
 export const moreProjects = [
-  {
-    name: "Hi-Lite SINDOnews",
-    category: "Media",
-    summary: "A lightweight, scroll-based mobile news portal",
-    detail:
-      "Built from scratch at MNC Portal. Pages weigh about 60% less than the main site, and interest-based recommendations improved retention by about 15%.",
-    stack: "PHP, JavaScript, machine learning",
-  },
-  {
-    name: "TrustEvolveAI",
-    category: "AI",
-    summary: "Trust scoring for business partners and vendors",
-    detail:
-      "Businesses were checking partners by hand. This pipeline gathers data from several sources, scores the risk and explains it on a dashboard.",
-    stack: "Laravel, React, Python, PostgreSQL, OpenAI API",
-  },
   {
     name: "CareerLift",
     category: "AI",
@@ -113,12 +103,35 @@ export const moreProjects = [
     stack: "Next.js, Laravel, PostgreSQL, Redis, OpenAI API",
   },
   {
-    name: "Blips Life",
-    category: "Business",
-    summary: "Life reinsurance core system for Tugu Reasuransi",
+    name: "Hi-Lite SINDOnews",
+    category: "Media",
+    summary: "A lightweight, scroll-based mobile news portal",
     detail:
-      "Underwriting, treaty and facultative acceptance, claims and premium and fund processing in one system. Claims are processed about 40% faster, and heavy reports load about 60% faster.",
-    stack: "Laravel, Python, PostgreSQL, Vue.js",
+      "Built from scratch at MNC Portal. Pages weigh about 60% less than the main site, and interest-based recommendations improved retention by about 15%.",
+    stack: "PHP, JavaScript, machine learning",
+  },
+  {
+    name: "apps.w.media",
+    category: "Media",
+    summary: "A progressive web app for W.Media event attendees",
+    detail:
+      "Login, booking, agenda, chat, ratings and sponsor features for 500+ attendees per event. Ready to be packaged for iOS and Android.",
+    stack: "React, PWA, Capacitor",
+  },
+  {
+    name: "OpenAds",
+    category: "Media",
+    summary: "W.Media’s own ad server and dashboard",
+    detail:
+      "Took over from the Advanced Ads WordPress plugin, so campaigns and placements are managed in-house.",
+    stack: "W.Media, internal product",
+  },
+  {
+    name: "submit.w.media",
+    category: "Media",
+    summary: "An in-house awards submission system",
+    detail: "Built so the team no longer depends on paid plugins.",
+    stack: "W.Media, internal product",
   },
   {
     name: "GrowthPedia",
@@ -154,6 +167,22 @@ export const moreProjects = [
   },
 ];
 
+// How I work with a team, each step backed by a real project
+export const approach = [
+  {
+    title: "Learn how the work really runs",
+    text: "I start with the people doing the job. At Tugu Reasuransi that meant learning treaties, facultative acceptance and claims well enough to model them in code.",
+  },
+  {
+    title: "Build it into daily operations",
+    text: "Software counts once people rely on it. For Arsata I designed an ERP and a CRM that works with WhatsApp, where the conversations with customers already happen.",
+  },
+  {
+    title: "Run it, then teach it",
+    text: "I stay for deployment, monitoring and cost, and I explain what I built. I have mentored developers through Dicoding, Bangkit and Coding Camp.",
+  },
+];
+
 export const jobs = [
   {
     period: "Mar 2023 – now",
@@ -162,6 +191,17 @@ export const jobs = [
     points: [
       "Lead three core products: the ticketing platform, the event app and custom WordPress plugins, serving 1,500+ registrations per event cycle.",
       "Set up CI/CD with GitHub Actions and Docker-based environments, taking releases from hours to minutes.",
+      "Built the event app that improved attendee experience by about 20% compared with events without it, based on event feedback.",
+    ],
+  },
+  {
+    period: "Sep 2026 – now",
+    role: "Solution Architect (project-based)",
+    company: "Arsata, Jakarta (hybrid)",
+    points: [
+      "Act as head of IT for two business units: PunyaIzin, a business-licensing service, and TerraRoyal, an architecture studio.",
+      "Architected PunyaIzin’s internal ERP and a CRM integrated with the WhatsApp Business API.",
+      "Moved the ERP from managed hosting to a self-managed server, lowering the monthly cost, and run the infrastructure for about 15 company domains.",
     ],
   },
   {
@@ -171,6 +211,7 @@ export const jobs = [
     points: [
       "Built Blips Life, the company’s life reinsurance core system, starting on the back end and later owning the front end too.",
       "Cut claim processing time by about 40% and heavy report load times by about 60%.",
+      "Delivered claims and fund input screens used daily by 30+ staff, reducing manual data-entry errors by about 50%.",
     ],
   },
   {
@@ -179,6 +220,7 @@ export const jobs = [
     company: "MNC Portal Indonesia, Jakarta",
     points: [
       "Maintained Okezone and SINDOnews, with tens of millions of monthly readers across 10+ sub-portals.",
+      "Built Hi-Lite SINDOnews with AI/ML-powered article recommendations that improved user retention by about 15%.",
       "Worked with the ads team on placement and scheduling across the portals.",
     ],
   },

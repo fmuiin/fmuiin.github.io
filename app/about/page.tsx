@@ -30,17 +30,18 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="mb-3" style={{ color: "var(--color-text)" }}>
-              I&apos;m Fathul, a Software Engineer with 7+ years of experience
-              building web applications, business systems, and scalable digital
-              products. Based in Jakarta, Indonesia.
+              I&apos;m Fathul, a senior full-stack engineer and solution architect
+              in Jakarta with 7+ years of experience building business systems
+              and digital products. I am now focused on applied AI.
             </p>
             <p style={{ color: "var(--color-text)" }}>
-              My core expertise is in PHP and JavaScript, with strong hands-on
-              experience in Laravel, Node.js, Vue.js, React, and WordPress. I
-              have built and maintained business-focused applications, internal
-              enterprise systems, CMS platforms, and custom web solutions. I
-              focus on building maintainable, scalable, and production-ready
-              solutions that align with real business needs.
+              I work closely with the teams who use what I build: reinsurance
+              staff at Tugu Reasuransi, event teams at W.Media, and Arsata,
+              where I act as head of IT on a project basis. I also build and run
+              SelangkahLabs, a learning platform for SQL, Python, AWS, AI and
+              IELTS, and TrustEvolveAI, an open-source LLM safety evaluation
+              platform. My main tools are Laravel, Node.js, React, Vue.js and
+              Python.
             </p>
           </div>
         </div>
@@ -55,6 +56,14 @@ export default function AboutPage() {
             working software. My day-to-day involves:
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
+            <li>
+              Working with operations teams to understand a process before
+              designing the system
+            </li>
+            <li>
+              Adding AI features such as document analysis, matching and
+              recommendations to products
+            </li>
             <li>
               Architecting and building full-stack web applications from scratch
             </li>
@@ -90,7 +99,7 @@ export default function AboutPage() {
               Backend
             </h3>
             <div className="flex flex-wrap gap-2">
-              {["PHP", "Laravel", "CodeIgniter", "Node.js", "Express.js", "REST APIs"].map(
+              {["Python", "FastAPI", "PHP", "Laravel", "CodeIgniter", "Node.js", "Express.js", "REST APIs"].map(
                 (tech) => (
                   <span
                     key={tech}
@@ -184,7 +193,7 @@ export default function AboutPage() {
               Cloud &amp; DevOps
             </h3>
             <div className="flex flex-wrap gap-2">
-              {["AWS", "GitHub Actions", "CI/CD", "Docker", "Linux", "Nginx"].map(
+              {["AWS", "GitHub Actions", "CI/CD", "Docker", "Cloudflare", "Linux", "Nginx"].map(
                 (tech) => (
                   <span
                     key={tech}
@@ -208,7 +217,7 @@ export default function AboutPage() {
               Tools
             </h3>
             <div className="flex flex-wrap gap-2">
-              {["Git", "Postman", "Composer", "NPM", "VS Code", "Figma"].map(
+              {["Claude Code", "OpenAI API", "Stripe", "WhatsApp Business API", "Git", "Postman", "Composer", "NPM", "VS Code", "Figma"].map(
                 (tech) => (
                   <span
                     key={tech}
